@@ -87,8 +87,8 @@ export default function InvenMovilApp({ initialProducts }: { initialProducts: Pr
     }
   };
 
-  const triggerLowStockNotification = (prod: Producto, nuevoStock: number) => {
-    if ('Notification' in window && Notification.permission === 'granted' && nuevoStock <= prod.nivel_minimo) {
+  const triggerLowStockNotification = async (prod: Producto, nuevoStock: number) => {
+    if ('Notification' in window && nuevoStock <= prod.nivel_minimo) { if (Notification.permission !== 'granted') await Notification.requestPermission(); if (Notification.permission === 'granted')
       new Notification('Alerta de Stock Bajo - InvenMóvil', {
         body: `${prod.nombre} tiene solo ${nuevoStock} unidades (mínimo: ${prod.nivel_minimo}).`,
       });
@@ -302,7 +302,7 @@ export default function InvenMovilApp({ initialProducts }: { initialProducts: Pr
                 </span>
               )}
             </button>
-            <Settings className="h-5 w-5" />
+            <button onClick={() => setScreen('login')} title="Cerrar sesión"><Settings className="h-5 w-5" /></button>
           </div>
         </div>
 
@@ -507,7 +507,7 @@ export default function InvenMovilApp({ initialProducts }: { initialProducts: Pr
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-gray-500">Stock Actual</span>
-            <span className="font-bold text-[#2E7D32]">{selectedProduct.existencia_actual} unidades</span>
+            <span className={`font-bold ${selectedProduct.existencia_actual <= selectedProduct.nivel_minimo ? 'text-amber-600' : 'text-[#2E7D32]'}`}>{selectedProduct.existencia_actual} unidades {selectedProduct.existencia_actual <= selectedProduct.nivel_minimo && '(Stock bajo)'}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-gray-500">Stock Mínimo</span>
@@ -736,3 +736,5 @@ export default function InvenMovilApp({ initialProducts }: { initialProducts: Pr
     </div>
   );
 }
+
+
