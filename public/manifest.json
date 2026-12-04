@@ -1,0 +1,13 @@
+﻿{
+  "name": "InvenMóvil - Gestión inteligente",
+  "short_name": "InvenMóvil",
+  "description": "Sistema móvil y progresivo de gestión de inventario para tiendas de conveniencia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2E7D32",
+  "theme_color": "#2E7D32",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "64x64", "type": "image/x-icon" }
+  ]
+}
